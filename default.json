@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Base policy: best-practices, 3 day release age, Monday schedule, grouped and automerged non-major updates, human review for majors.",
-  "extends": ["config:best-practices"],
+  "extends": ["config:best-practices", "helpers:pinGitHubActionDigestsToSemver"],
   "labels": ["dependencies"],
   "minimumReleaseAge": "3 days",
   "osvVulnerabilityAlerts": true,
