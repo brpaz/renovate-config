@@ -1,0 +1,10 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Monthly lock file maintenance, automerged. A lock file refresh has no single release to age, so the release age gate is off.",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "minimumReleaseAge": null,
+    "schedule": ["before 5am on the first day of the month"]
+  }
+}

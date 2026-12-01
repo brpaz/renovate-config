@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Go projects.",
+  "extends": [
+    "github>brpaz/renovate-config",
+    "security:gomodIndirectSecurityUpdates",
+    "helpers:goXPackagesChangelogLink",
+    "helpers:goXPackagesNameLink"
+  ],
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "description": "Go toolchain version in go.mod and Docker images moves together",
+      "matchDatasources": ["golang-version", "docker"],
+      "matchPackageNames": ["go", "golang"],
+      "groupName": "go version"
+    }
+  ]
+}
