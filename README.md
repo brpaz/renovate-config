@@ -9,7 +9,7 @@ Shared [Renovate](https://docs.renovatebot.com/config-presets/) presets.
 | `github>brpaz/renovate-config` | Base policy for every repo |
 | `github>brpaz/renovate-config:lockfile` | Monthly lock file maintenance |
 | `github>brpaz/renovate-config:node` | Base + lockfile + Node runtime and React groups |
-| `github>brpaz/renovate-config:nuxt` | Node + Nuxt core group, `pnpmDedupe` |
+| `github>brpaz/renovate-config:nuxt` | Node + Nuxt core and Vue groups, `pnpmDedupe` |
 | `github>brpaz/renovate-config:astro` | Node + Astro and Tailwind groups |
 | `github>brpaz/renovate-config:go` | Base + Go modules rules |
 
