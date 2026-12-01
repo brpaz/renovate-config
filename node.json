@@ -1,23 +1,31 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Node and TypeScript projects.",
-  "extends": ["github>brpaz/renovate-config", "github>brpaz/renovate-config:lockfile", "workarounds:typesNodeVersioning"],
+  "extends": [
+    "github>brpaz/renovate-config",
+    "github>brpaz/renovate-config:lockfile",
+    "workarounds:typesNodeVersioning"
+  ],
   "packageRules": [
     {
-      "description": "Node runtime and its type definitions move together",
-      "matchPackageNames": ["node", "@types/node"],
-      "groupName": "node"
+      "description": "Node runtime moves together across .node-version, .nvmrc, Dockerfile images, package.json engines and its type definitions",
+      "matchDepNames": [
+        "node",
+        "@types/node"
+      ],
+      "groupName": "node",
+      "groupSlug": "node",
+      "automerge": false
     },
     {
       "description": "React and its type definitions move together",
-      "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"],
+      "matchPackageNames": [
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom"
+      ],
       "groupName": "react"
-    },
-    {
-      "description": "TypeScript majors are adopted manually",
-      "matchPackageNames": ["typescript"],
-      "matchUpdateTypes": ["major"],
-      "enabled": false
     }
   ]
 }

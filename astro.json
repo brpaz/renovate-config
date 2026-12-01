@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Astro sites.",
+  "extends": [
+    "github>brpaz/renovate-config:node"
+  ],
+  "packageRules": [
+    {
+      "description": "Astro core and integrations move together",
+      "matchPackageNames": [
+        "astro",
+        "@astrojs/*"
+      ],
+      "groupName": "astro"
+    },
+    {
+      "description": "Tailwind and its Vite plugin move together",
+      "matchPackageNames": [
+        "tailwindcss",
+        "@tailwindcss/*"
+      ],
+      "groupName": "tailwind"
+    }
+  ]
+}

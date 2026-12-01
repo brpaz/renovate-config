@@ -8,7 +8,8 @@ Shared [Renovate](https://docs.renovatebot.com/config-presets/) presets.
 |---|---|
 | `github>brpaz/renovate-config` | Base policy for every repo |
 | `github>brpaz/renovate-config:lockfile` | Monthly lock file maintenance |
-| `github>brpaz/renovate-config:node` | Base + lockfile + Node, React, TypeScript rules |
+| `github>brpaz/renovate-config:node` | Base + lockfile + Node runtime and React groups |
+| `github>brpaz/renovate-config:astro` | Node + Astro and Tailwind groups |
 | `github>brpaz/renovate-config:go` | Base + Go modules rules |
 
 ```json
@@ -30,5 +31,9 @@ Shared [Renovate](https://docs.renovatebot.com/config-presets/) presets.
 ## Validate
 
 ```sh
-npx --yes --package renovate -- renovate-config-validator --strict default.json lockfile.json node.json go.json
+npx --yes --package renovate -- renovate-config-validator --strict default.json lockfile.json node.json astro.json go.json
 ```
+
+## Not covered
+
+Devenv: Renovate has no devenv manager (its Nix manager reads only `flake.lock`), so `devenv.lock` and `devenv.yaml` inputs are updated with `devenv update`.
