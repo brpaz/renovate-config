@@ -13,6 +13,12 @@
   },
   "schedule": ["before 6am on monday"],
   "prConcurrentLimit": 5,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "minimumReleaseAge": null,
+    "schedule": ["before 5am on the first day of the month"]
+  },
   "packageRules": [
     {
       "description": "Dev tooling: non-major updates grouped and automerged on green CI",

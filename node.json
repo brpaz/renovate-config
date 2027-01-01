@@ -3,7 +3,6 @@
   "description": "Node and TypeScript projects.",
   "extends": [
     "github>brpaz/renovate-config",
-    "github>brpaz/renovate-config:lockfile",
     "workarounds:typesNodeVersioning"
   ],
   "packageRules": [
