@@ -5,6 +5,10 @@
     "github>brpaz/renovate-config",
     "workarounds:typesNodeVersioning"
   ],
+  "minimumReleaseAgePackageManagerSync": true,
+  "lockFileMaintenance": {
+    "minimumReleaseAge": "3 days"
+  },
   "packageRules": [
     {
       "description": "Node runtime moves together across .node-version, .nvmrc, Dockerfile images, package.json engines and its type definitions",
