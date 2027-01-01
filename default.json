@@ -8,6 +8,8 @@
   "vulnerabilityAlerts": {
     "enabled": true,
     "labels": ["security"],
+    "semanticCommitType": "fix",
+    "semanticCommitScope": "security",
     "reviewers": ["brpaz"],
     "assignees": ["brpaz"]
   },

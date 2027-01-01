@@ -28,7 +28,7 @@ Shared [Renovate](https://docs.renovatebot.com/config-presets/) presets.
 - Digest, pin and lock file updates skip the release age: they have no release timestamp, so the `renovate/stability-days` check would stay pending. Node presets keep the release age for lock file maintenance and have the package manager enforce it.
 - Non-major updates share one automerged PR. Non-major Docker image updates share one PR. Presets may group some packages separately.
 - Major updates are created from the Dependency Dashboard, are not automerged, and request review from and assign `brpaz`.
-- Vulnerability alerts (OSV included) are labelled `security` and assigned to `brpaz`.
+- Vulnerability alerts (OSV included) are titled `fix(security): …`, labelled `security` and assigned to `brpaz`.
 
 ## Validate
 
