@@ -22,6 +22,13 @@
       "automerge": true
     },
     {
+      "description": "A digest update would keep a major-only version comment; the version update writes the exact one",
+      "matchManagers": ["github-actions"],
+      "matchCurrentValue": "/^v?\\d+$/",
+      "matchUpdateTypes": ["digest"],
+      "enabled": false
+    },
+    {
       "description": "GitHub Actions: updates grouped and automerged on green CI",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
