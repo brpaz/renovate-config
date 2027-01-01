@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Base policy: best-practices, 3 day release age, Monday schedule, grouped and automerged non-major updates, human review for majors.",
+  "description": "Base policy: best-practices, 3 day release age, weekend schedule, one automerged PR for non-major updates, majors on request from the dashboard.",
   "extends": ["config:best-practices", "helpers:pinGitHubActionDigestsToSemver"],
   "labels": ["dependencies"],
   "minimumReleaseAge": "3 days",
@@ -11,8 +11,9 @@
     "reviewers": ["brpaz"],
     "assignees": ["brpaz"]
   },
-  "schedule": ["before 6am on monday"],
-  "prConcurrentLimit": 5,
+  "schedule": ["on saturday", "on sunday"],
+  "prConcurrentLimit": 10,
+  "prHourlyLimit": 0,
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": true,
@@ -21,10 +22,10 @@
   },
   "packageRules": [
     {
-      "description": "Dev tooling: non-major updates grouped and automerged on green CI",
-      "matchDepTypes": ["devDependencies"],
+      "description": "One PR for all non-major updates, so lock files do not conflict",
+      "matchDatasources": ["!docker"],
       "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "dev dependencies",
+      "groupName": "non-major dependencies",
       "automerge": true
     },
     {
@@ -48,6 +49,12 @@
       "minimumReleaseAge": "7 days"
     },
     {
+      "description": "Container images share one PR",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pinDigest"],
+      "groupName": "docker images"
+    },
+    {
       "description": "Docker Hub restarts a digest's age whenever a tag is re-pushed, which would keep digest updates pending",
       "matchDatasources": ["docker"],
       "matchUpdateTypes": ["digest", "pinDigest"],
@@ -63,6 +70,7 @@
       "description": "Majors need a human",
       "matchUpdateTypes": ["major"],
       "automerge": false,
+      "dependencyDashboardApproval": true,
       "addLabels": ["major-update"],
       "reviewers": ["brpaz"],
       "assignees": ["brpaz"]

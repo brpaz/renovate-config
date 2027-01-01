@@ -21,12 +21,12 @@ Shared [Renovate](https://docs.renovatebot.com/config-presets/) presets.
 
 ## Base policy
 
-- `config:best-practices`, Monday schedule, 5 concurrent PRs.
+- `config:best-practices`, runs on weekends, 10 concurrent PRs, no hourly limit.
 - 3 day release age; 7 days for Docker images, which are never automerged.
 - Monthly automerged lock file maintenance.
 - Digest, pin and lock file updates skip the release age: they have no release timestamp, so the `renovate/stability-days` check would stay pending.
-- Non-major dev dependency and GitHub Actions updates are grouped and automerged.
-- Major updates are not automerged and request review from and assign `brpaz`.
+- Non-major updates share one automerged PR. Non-major Docker image updates share one PR. Presets may group some packages separately.
+- Major updates are created from the Dependency Dashboard, are not automerged, and request review from and assign `brpaz`.
 - Vulnerability alerts (OSV included) are labelled `security` and assigned to `brpaz`.
 
 ## Validate
