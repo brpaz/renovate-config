@@ -24,6 +24,7 @@ Shared [Renovate](https://docs.renovatebot.com/config-presets/) presets.
 - `config:best-practices`, runs on weekends, 10 concurrent PRs, no hourly limit.
 - 3 day release age; 7 days for Docker images, which are never automerged.
 - Monthly automerged lock file maintenance.
+- `*_VERSION` variables in GitHub workflows are updated when a `# renovate: datasource=… depName=…` comment is above them.
 - Digest, pin and lock file updates skip the release age: they have no release timestamp, so the `renovate/stability-days` check would stay pending. Node presets keep the release age for lock file maintenance and have the package manager enforce it.
 - Non-major updates share one automerged PR. Non-major Docker image updates share one PR. Presets may group some packages separately.
 - Major updates are created from the Dependency Dashboard, are not automerged, and request review from and assign `brpaz`.
